@@ -21,9 +21,11 @@ jobs:
 
             - name: "Install dependencies"
               run: npm install
-              
+              working-directory: ./CD
+
             - name: "List Directories"
               run: ls
+              working-directory: ./CD
 
 
               
