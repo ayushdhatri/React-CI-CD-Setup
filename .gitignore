@@ -1,1 +1,24 @@
 /CD/node_modules/
+
+logs
+/CD/*.log
+/CD/npm-debug.log*
+/CD/yarn-debug.log*
+/CD/yarn-error.log*
+/CD/pnpm-debug.log*
+/CD/lerna-debug.log*
+
+/CD/dist
+/CD/dist-ssr
+/CD/*.local
+
+# Editor directories and files
+/CD/.vscode/*
+/CD/!.vscode/extensions.json
+/CD/.idea
+/CD/.DS_Store
+/CD/*.suo
+/CD/*.ntvs*
+/CD/*.njsproj
+/CD/*.sln
+/CD/*.sw?

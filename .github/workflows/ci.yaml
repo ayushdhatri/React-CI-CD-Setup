@@ -26,6 +26,15 @@ jobs:
             - name: "List Directories"
               run: ls
               working-directory: ./CD
+            
+            - name: "Upload product-ready build files"
+              uses: actions/upload-artifact@v4
+              with:
+                name: build
+                path: ./CD/dist
+
+
+
 
 
               
