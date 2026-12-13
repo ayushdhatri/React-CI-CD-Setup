@@ -12,6 +12,9 @@ jobs:
         steps:
             - name: "Setup Node Js"
               uses: actions/setup-node@v4 # you can use with to define exact version
-              
+            
+            - name: "Check Node Version"
+              run: echo "node --version"
+
 
               
