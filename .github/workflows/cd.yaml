@@ -7,24 +7,29 @@ on:
             - completed
 jobs:
     deploy:
-        runs-on: ubuntu-latest
-        environment: production
+        runs-on: ubuntu-latest # This is basically your OS
+        environment: production # Enviornment in which you want to setup your project
+        if: ${{ github.event.workflow_run.conclusion == 'success' }}
+        steps: 
+          - name: "Download build files"
+            uses: actions/download-artifact@v4
+            with:
+              name: build
+              path: ./dist
+              run-id: ${{ github.event.workflow_run.id }}
+              github-token: ${{ github.token }}
+          
+          - name: "Deploy to EC2 via rsync"
+            env:
+              SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+              EC2_HOST: ${{ secrets.EC2_HOST }}
+              EC2_USER: ${{ secrets.EC2_USER }}
+            run: |
+                  mkdir -p ~/.ssh
+                  echo "$SSH_KEY" > ~/.ssh/id_rsa
+                  chmod 600 ~/.ssh/id_rsa
+                  ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts
 
-        steps:
-            - name: "Setup nodejs"
-              uses: actions/setup-node@v4
-
-            - name: "Setup vercel cli"
-              run: npm install -g vercel
-            
-            - name: "Download build files"
-              uses: actions/download-artifact@v4
-              with:
-                name: build
-                run-id: ${{github.event.workflow_run.id}}
-                github-token: ${{ github.token }}
-            
-            - name: "Deploye to Vercel"
-              run: vercel --prod --token=${{secrets.VERCEL_TOKEN}} --confirm --name=cicdproject
+                  rsync -avz --delete ./dist/ "$EC2_USER@$EC2_HOST:/var/www/react-app/" 
              
 
