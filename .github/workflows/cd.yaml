@@ -9,7 +9,7 @@ jobs:
     deploy:
         runs-on: ubuntu-latest # This is basically your OS
         environment: production # Enviornment in which you want to setup your project
-        if: ${{ github.event.workflow_run.conclusion == 'success' }}
+        if: ${{ github.event.workflow_run.conclusion == 'success'}}
         steps: 
           - name: "Download build files"
             uses: actions/download-artifact@v4
